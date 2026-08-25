@@ -1,9 +1,11 @@
 "use client";
 
+import { useTransition } from "react";
 import type { PersonRow } from "@/lib/queries";
 import type { ColumnId } from "@/lib/columns";
 import { getChannel } from "@/lib/channels";
 import { cadenceLabel } from "@/lib/dates";
+import { deletePerson } from "@/lib/actions";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -76,16 +78,54 @@ export function PersonListCard({
   column: ColumnId;
   onClick: () => void;
 }) {
+  const [resolving, startResolve] = useTransition();
   const status = statusFor(person, column);
   const showSubtitle = column === "overdue" || column === "today";
   const showNote = column === "overdue" && !!person.note;
 
+  function handleResolve(e: React.MouseEvent | React.KeyboardEvent) {
+    e.stopPropagation();
+    const fd = new FormData();
+    fd.set("id", person.id);
+    startResolve(async () => {
+      await deletePerson(fd);
+    });
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick();
+    }
+  }
+
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
-      className="bump-card w-full text-left px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-bump-blue/30"
+      onKeyDown={handleKeyDown}
+      aria-label={person.name}
+      className={`bump-card relative w-full text-left px-4 py-3.5 pr-9 cursor-pointer focus:outline-none focus:ring-2 focus:ring-bump-blue/30 ${
+        resolving ? "opacity-50 pointer-events-none" : ""
+      }`}
     >
+      <button
+        type="button"
+        onClick={handleResolve}
+        disabled={resolving}
+        title="Mark as resolved — remove from list"
+        aria-label={`Mark ${person.name} as resolved`}
+        className="absolute top-2 right-2 h-6 w-6 rounded-full flex items-center justify-center text-bump-ink-subtle hover:text-white hover:bg-bump-blue transition-colors focus:outline-none focus:ring-2 focus:ring-bump-blue/40"
+      >
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+          <path
+            fillRule="evenodd"
+            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+            clipRule="evenodd"
+          />
+        </svg>
+      </button>
       <div className="text-sm font-semibold text-bump-ink">
         {person.name}
       </div>
@@ -106,6 +146,6 @@ export function PersonListCard({
       <div className={`mt-3 text-xs font-medium ${status.className}`}>
         {status.text}
       </div>
-    </button>
+    </div>
   );
 }

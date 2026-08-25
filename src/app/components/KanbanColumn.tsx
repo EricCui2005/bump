@@ -20,12 +20,25 @@ export function KanbanColumn({
   const visible = expanded ? people : people.slice(0, INITIAL_VISIBLE);
   const hidden = people.length - visible.length;
 
-  const titleClass =
-    column.accent === "blue" ? "text-bump-blue" : "text-bump-ink";
+  const populated = people.length > 0;
+
+  // Column-level tint: overdue reddens only when populated, today always shows
+  // a soft blue wash so it reads as the "act now" column.
+  let containerTint = "border border-transparent";
+  let titleClass = "text-bump-ink";
+  if (column.id === "overdue") {
+    titleClass = "text-bump-blue";
+    if (populated) {
+      containerTint = "bg-bump-red-wash border border-bump-red-edge";
+    }
+  } else if (column.id === "today") {
+    titleClass = "text-bump-blue";
+    containerTint = "bg-bump-blue-wash border border-bump-blue-edge";
+  }
 
   return (
-    <div className="flex flex-col min-w-0">
-      <div className="mb-4">
+    <div className={`flex flex-col min-w-0 rounded-xl p-3 transition-colors ${containerTint}`}>
+      <div className="mb-4 px-1">
         <h2 className={`text-base font-semibold tracking-tight ${titleClass}`}>
           {column.title}
         </h2>

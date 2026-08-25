@@ -21,7 +21,11 @@ html {
   --bump-blue: #3B7EDD;         /* primary accent */
   --bump-blue-hover: #2F6DC8;   /* accent hover */
   --bump-blue-soft: #EAF1FC;    /* accent tint hover bg */
+  --bump-blue-wash: #F3F7FD;    /* column tint for "today" */
   --bump-red: #D64545;          /* overdue accent */
+  --bump-red-wash: #FBF0F0;     /* column tint for populated "overdue" */
+  --bump-red-edge: #F1D4D4;     /* subtle border for red-tinted column */
+  --bump-blue-edge: #DCE7F7;    /* subtle border for blue-tinted column */
 
   --background: var(--bump-canvas);
   --foreground: var(--bump-ink);
@@ -39,7 +43,11 @@ html {
   --color-bump-blue: var(--bump-blue);
   --color-bump-blue-hover: var(--bump-blue-hover);
   --color-bump-blue-soft: var(--bump-blue-soft);
+  --color-bump-blue-wash: var(--bump-blue-wash);
+  --color-bump-blue-edge: var(--bump-blue-edge);
   --color-bump-red: var(--bump-red);
+  --color-bump-red-wash: var(--bump-red-wash);
+  --color-bump-red-edge: var(--bump-red-edge);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
