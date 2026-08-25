@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Lock the app to light mode. All `dark:*` classes become inert because we
+   never add a `.dark` ancestor, and `color-scheme: light` stops the browser
+   from applying its dark-mode heuristics to form controls (input, checkbox,
+   scrollbar). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+
 :root {
   /* Bump palette — light, airy, subtle depth */
   --bump-canvas: #F4F7FB;      /* page background, cool near-white */
