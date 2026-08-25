@@ -7,8 +7,15 @@ import { BumpLogo } from "./BumpLogo";
 import { KanbanColumn } from "./KanbanColumn";
 import { AddPersonModal } from "./AddPersonModal";
 import { PersonModal } from "./PersonModal";
+import { UserMenu } from "./UserMenu";
 
-export function AppShell({ people }: { people: PersonRow[] }) {
+type User = {
+  name: string | null | undefined;
+  email: string | null | undefined;
+  image: string | null | undefined;
+};
+
+export function AppShell({ people, user }: { people: PersonRow[]; user: User }) {
   const [search, setSearch] = useState("");
   const [addOpen, setAddOpen] = useState(false);
   const [selected, setSelected] = useState<PersonRow | null>(null);
@@ -52,25 +59,22 @@ export function AppShell({ people }: { people: PersonRow[] }) {
             >
               Add someone
             </button>
+            <UserMenu name={user.name} email={user.email} image={user.image} />
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-[1400px] px-8 pb-16">
-        {people.length === 0 ? (
-          <EmptyState onAdd={() => setAddOpen(true)} />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {COLUMNS.map((col) => (
-              <KanbanColumn
-                key={col.id}
-                column={col}
-                people={buckets[col.id]}
-                onSelectPerson={setSelected}
-              />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {COLUMNS.map((col) => (
+            <KanbanColumn
+              key={col.id}
+              column={col}
+              people={buckets[col.id]}
+              onSelectPerson={setSelected}
+            />
+          ))}
+        </div>
       </main>
 
       <AddPersonModal open={addOpen} onClose={() => setAddOpen(false)} />
@@ -83,19 +87,3 @@ export function AppShell({ people }: { people: PersonRow[] }) {
   );
 }
 
-function EmptyState({ onAdd }: { onAdd: () => void }) {
-  return (
-    <div className="bump-card px-8 py-16 text-center">
-      <p className="text-bump-ink-muted">
-        No one to follow up with yet.
-      </p>
-      <button
-        type="button"
-        onClick={onAdd}
-        className="mt-4 px-4 py-2 text-sm font-medium rounded-lg border border-bump-blue text-bump-blue bg-bump-surface hover:bg-bump-blue-soft transition-colors"
-      >
-        Add your first person
-      </button>
-    </div>
-  );
-}

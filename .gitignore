@@ -32,11 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-
-# local sqlite db
-bump.db
-bump.db-wal
-bump.db-shm
+!.env.example
 
 # vercel
 .vercel
