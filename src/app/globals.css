@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Bump palette — light, airy, subtle depth */
+  --bump-canvas: #F4F7FB;      /* page background, cool near-white */
+  --bump-surface: #ffffff;      /* cards, header */
+  --bump-ink: #0F172A;          /* primary text (slate-900) */
+  --bump-ink-muted: #64748B;    /* muted text (slate-500) */
+  --bump-ink-subtle: #94A3B8;   /* subtle text (slate-400) */
+  --bump-divider: #E5EAF2;      /* subtle borders */
+  --bump-blue: #3B7EDD;         /* primary accent */
+  --bump-blue-hover: #2F6DC8;   /* accent hover */
+  --bump-blue-soft: #EAF1FC;    /* accent tint hover bg */
+  --bump-red: #D64545;          /* overdue accent */
+
+  --background: var(--bump-canvas);
+  --foreground: var(--bump-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-bump-canvas: var(--bump-canvas);
+  --color-bump-surface: var(--bump-surface);
+  --color-bump-ink: var(--bump-ink);
+  --color-bump-ink-muted: var(--bump-ink-muted);
+  --color-bump-ink-subtle: var(--bump-ink-subtle);
+  --color-bump-divider: var(--bump-divider);
+  --color-bump-blue: var(--bump-blue);
+  --color-bump-blue-hover: var(--bump-blue-hover);
+  --color-bump-blue-soft: var(--bump-blue-soft);
+  --color-bump-red: var(--bump-red);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card lift — subtle drop shadow that gives the "floating" feel from the design */
+.bump-card {
+  background: var(--bump-surface);
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.bump-card:hover {
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 8px 20px -6px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
 }
